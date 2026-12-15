@@ -109,17 +109,7 @@ img{display:block}
 
 <!-- 02 · VIDEO -->
 <style>
-#video .box{left:240px;top:135px;width:1440px;height:810px;background:#000;overflow:hidden;border-radius:4px}
-#video video{width:100%;height:100%;object-fit:cover}
-#video .ph{left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#fff;font-size:28px}
-#video .ph b{width:110px;height:110px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
-#video .ph b::after{content:"";border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px}
 </style>
-<section class="pin dark" id="video" data-len="1"><div class="sticky"><div class="stage">
- <div class="hd" style="color:#fff">La ciudad antes y con MUTA</div>
- <div class="a box" id="vbox"><video id="vid" src="video/muta.mp4" playsinline controls preload="auto" style="display:none"></video>
- <div class="a ph" id="vph"><b></b><span>Acá va el video de la entrega</span><span style="font-size:16px;opacity:.6">(guardalo como video/muta.mp4 al lado de esta página)</span></div></div>
-</div></div></section>
 
 <style>#ffr span{opacity:.1;transition:opacity .4s}#ofr span{opacity:.1;transition:opacity .4s}</style>
 <!-- 07 · ORIGEN (misma animación que la plataforma web) -->
@@ -347,11 +337,6 @@ function words(el,t){const sp=el.querySelectorAll('span');sp.forEach((s,i)=>s.st
  $('#hsolid').animate([{transform:'translateX(420px)'},{transform:'none'}],{duration:1600,delay:300,easing:'cubic-bezier(.65,0,.25,1)',fill:'backwards'});$('#hsym circle').animate([{transform:'translateX(-420px)'},{transform:'none'}],{duration:1600,delay:300,easing:'cubic-bezier(.65,0,.25,1)',fill:'backwards'});
  $('#hring').animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:1400,easing:'ease-out'});}
 
-/* VIDEO */
-{const v=$('#vid');const show=()=>{v.style.display='block';$('#vph').style.display='none';};v.addEventListener('loadeddata',show);v.addEventListener('loadedmetadata',show);if(v.readyState>=1)show();
- let played=false;
- U.video=p=>{$('#vbox').style.transform=`scale(${lerp(.86,1,eo(seg(p,0,.35)))})`;if(p>.3&&!played){played=true;try{v.currentTime=0;const r=v.play();if(r)r.catch(()=>{v.muted=true;v.play().catch(()=>{});});}catch(e){}}};
- new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){played=false;try{v.pause();}catch(_){}}}),{threshold:.2}).observe($('#video'));}
 
 /* QUÉ PASA CUANDO SE ACTIVA MUTA — la gente pasa; se activan las piezas; algunos se quedan */
 {const cv=$('#actcv'),g=cv.getContext('2d');g.scale(2,2);
@@ -711,7 +696,7 @@ U.vos=p=>{const w=document.querySelectorAll('#vos [data-words]');words(w[0],seg(
    else{ph.style.opacity=0;ph.style.transform='translateY(-10px)';fin.style.opacity=1;fin.style.transform='none';}}};}
 
 /* engine: cada sección se reproduce sola al llegar; las dinámicas avanzan con el scroll */
-const AUTO={falta:2.6,video:1.2,objetivo:2.6,origen:10.9,fb:13,vos:4.2,efi:5.5,cierre:10};
+const AUTO={falta:2.6,objetivo:2.6,origen:10.9,fb:13,vos:4.2,efi:5.5,cierre:10};
 const T0={},LP={},LIVE={kit:1,cierre:1,inf:1,origen:1,cat:1,fbi:1,fb:1,plat:1,ciclo:1,act:1,mapa:1,nace:1};
 function tick(){const vh=innerHeight,now=performance.now();{const m=document.documentElement.scrollHeight-vh;$('#progi').style.width=(m>0?scrollY/m*100:0)+'%';}
  for(const sc of secs){const r=sc.getBoundingClientRect(),id=sc.id;const vis=!(r.bottom<=1||r.top>=vh-1);VIS[id]=vis;
